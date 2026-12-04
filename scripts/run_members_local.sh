@@ -28,7 +28,7 @@ M3_MODEL=$(read_env_value ".env.member3" "MODEL_NAME")
 M1_ROLE=$(read_env_value ".env.member1" "ROLE_PROFILE")
 M2_ROLE=$(read_env_value ".env.member2" "ROLE_PROFILE")
 M3_ROLE=$(read_env_value ".env.member3" "ROLE_PROFILE")
-FALLBACK_MODEL="mistral:7b-instruct"
+FALLBACK_MODEL="qwen2.5:3b-instruct"
 
 INSTALLED_MODELS=$(ollama list | awk 'NR>1 {print $1}')
 

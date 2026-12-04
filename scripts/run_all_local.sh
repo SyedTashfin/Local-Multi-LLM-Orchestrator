@@ -63,7 +63,7 @@ else
   echo "Ollama already running at $OLLAMA_BASE_URL"
 fi
 
-FALLBACK_MODEL="mistral:7b-instruct"
+FALLBACK_MODEL="qwen2.5:3b-instruct"
 CHAIRMAN_ENV_FILE="$ROOT_DIR/chairman/.env"
 CHAIRMAN_MODEL=$(read_env_value "$CHAIRMAN_ENV_FILE" "MODEL_NAME")
 if [[ -z "${CHAIRMAN_MODEL:-}" ]]; then

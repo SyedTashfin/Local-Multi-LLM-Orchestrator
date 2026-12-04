@@ -306,11 +306,11 @@ export default function App() {
     <div className="page">
       <header className="hero">
         <div>
-          <p className="eyebrow">LLM Council</p>
-          <h1>Consensus-driven answers with transparent stages.</h1>
+          <p className="eyebrow">Recorded local architecture demo</p>
+          <h1>Multi-model review with inspectable stages.</h1>
           <p className="lead">
-            Run a query through Stage 1 answers, Stage 2 peer reviews, and a Stage 3 chairman
-            synthesis. Everything stays local.
+            Three local model workers draft, anonymize and review answers before a chairman model
+            produces a final synthesis. Every stage, latency and persisted result stays inspectable.
           </p>
         </div>
         <div className="hero-card">

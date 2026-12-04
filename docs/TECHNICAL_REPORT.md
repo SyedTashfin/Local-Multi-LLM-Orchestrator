@@ -23,7 +23,7 @@ The LLM Council system implements a local-first, distributed inference pipeline 
 - **Why chairman separation**: Enforces role specialization—synthesis only—so no new opinions are generated.
 
 ## Models
-- Default: `mistral:7b-instruct` via Ollama.
+- Default: `qwen2.5:3b-instruct` via Ollama.
 - Optional: additional Ollama models per member using per-service env files.
 
 ## Observability

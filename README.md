@@ -2,6 +2,8 @@
 
 Local-first multi-model LLM council that orchestrates answers, anonymized peer review, and chairman synthesis entirely on local Ollama.
 
+**Recorded demonstration (45 seconds):** [watch the verified completed local run](docs/images/recorded/local-multi-llm-recorded-demo.mp4) · [captions/transcript](docs/images/recorded/local-multi-llm-recorded-demo.vtt). **Recorded from a real local Ollama run using `qwen2.5:3b-instruct`, `llama3.2:1b`, and `gemma2:2b` on a simulated service-latency scenario; it is not a live production system.**
+
 **Case study:** [LLM Council — Local Multi-LLM Orchestrator](https://syedtashfin.com/case-studies/llm-council-local-multi-llm-orchestrator).
 
 ## 30-second overview
@@ -483,7 +485,7 @@ Script-only env vars
 - Default member models are configured in `.env.member1`, `.env.member2`, `.env.member3`.
 - The chairman model is configured in `chairman/.env`.
 - `ROLE_PROFILE` can be set per member to influence answer/review style (e.g., engineer, skeptic).
-- `scripts/run_members_local.sh` falls back to `mistral:7b-instruct` if a model is missing.
+- `scripts/run_members_local.sh` falls back to `qwen2.5:3b-instruct` if a model is missing.
 
 ## Scripts and local workflows
 
@@ -550,7 +552,7 @@ Optional: systemd unit templates in `deploy/systemd`.
 
 ## Generative AI usage statement
 - Purpose: This project demonstrates a local-first, multi-agent LLM Council pipeline for research and demos.
-- Models: Local Ollama models (default: `mistral:7b-instruct`).
+- Models: Local Ollama models (default: `qwen2.5:3b-instruct`; the recorded demonstration uses three distinct models).
 - Data handling: Prompts and outputs are stored locally in SQLite for run history; no cloud storage is used.
 - Limitations: Model outputs can be incomplete or inaccurate and should be validated.
 - Consent: By running the demo, you consent to AI-generated outputs for testing purposes.

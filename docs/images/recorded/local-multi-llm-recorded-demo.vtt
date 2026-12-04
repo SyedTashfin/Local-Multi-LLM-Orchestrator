@@ -1,0 +1,10 @@
+WEBVTT
+
+00:00.000 --> 00:15.000
+Recorded local run. The browser UI shows health and latency for three distinct local workers: qwen2.5:3b-instruct, llama3.2:1b and gemma2:2b; qwen2.5:3b-instruct is the local chairman.
+
+00:15.000 --> 00:30.000
+The three models generated independent answers to a simulated recommendation-service latency incident, then reviewed anonymized peers and produced an aggregated Borda-style ranking.
+
+00:30.000 --> 00:45.000
+The chairman produced the final local synthesis with its latency, the selected signals and a recorded rationale. No cloud model or paid infrastructure was used.
