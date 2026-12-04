@@ -1,4 +1,4 @@
-# LLM Council (Local, Distributed)
+# LLM Council — Local Multi-LLM Orchestrator
 
 Local-first multi-model LLM council that orchestrates answers, anonymized peer review, and chairman synthesis entirely on local Ollama.
 
@@ -555,3 +555,12 @@ Optional: systemd unit templates in `deploy/systemd`.
 - Limitations: Model outputs can be incomplete or inaccurate and should be validated.
 - Consent: By running the demo, you consent to AI-generated outputs for testing purposes.
 - Development: I used Codex as a coding assistant, validated changes locally, ran tests, fixed issues, and made final integration decisions.
+
+## Related work and links
+
+Part of a documented engineering portfolio; every claim here is checkable against the code.
+
+- **Case study:** [LLM Council — engineering case study](https://syedtashfin.com/case-studies/llm-council-local-multi-llm-orchestrator)
+- **Other projects:** [OpsPilot](https://github.com/SyedTashfin/OpsPilot) · [Multi-Tenant GitOps Lab](https://github.com/SyedTashfin/Outsight-MultiTenant-GitOps-Lab) · [Cloud Analytics ML Pipeline](https://github.com/SyedTashfin/Cloud-Analytics-ML-Pipeline) · [Thales Video Indexing](https://github.com/SyedTashfin/Thales-optronic-video-indexing)
+- **Profile:** [github.com/SyedTashfin](https://github.com/SyedTashfin) · [syedtashfin.com](https://syedtashfin.com)
+- **Upstream open source:** [contribution record](https://syedtashfin.com/open-source)
