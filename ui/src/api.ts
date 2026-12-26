@@ -1,4 +1,4 @@
-const ORCH_URL = import.meta.env.VITE_ORCH_URL || 'http://localhost:9000';
+const ORCH_URL = import.meta.env.VITE_ORCH_URL || 'http://127.0.0.1:9000';
 
 export interface StageOptions {
   temperature?: number;

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-BASE_URL="${BASE_URL:-http://localhost:9000}"
+BASE_URL="${BASE_URL:-http://127.0.0.1:9000}"
 
 echo "Health:"
 curl -s "$BASE_URL/health"

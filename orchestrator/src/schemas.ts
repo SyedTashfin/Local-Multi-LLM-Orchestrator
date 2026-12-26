@@ -42,7 +42,7 @@ export const Stage2ReviewSchema = z.object({
   reviewer_url: z.string().url(),
   status: z.enum(['ok', 'error']),
   rankings: z.array(z.string()).optional(),
-  critiques: z.record(z.string()).optional(),
+  critiques: z.record(z.string(), z.string()).optional(),
   confidence: z.number().min(0).max(1).optional(),
   latency_ms: z.number().int().nonnegative().optional(),
   token_usage: TokenUsageSchema.optional(),

@@ -16,7 +16,7 @@ Example with four machines:
 - PC4 (192.168.1.24): chairman + council_member #3
 
 ## Configure env files
-Copy the templates and update the LAN IPs:
+Copy the templates and update the LAN IPs, including each service's explicit `HOST`. The services have no authentication; use an isolated trusted LAN, never the public internet. Local mode binds to 127.0.0.1 by default.
 - `deploy/env/orchestrator.env.example`
 - `deploy/env/chairman.env.example`
 - `deploy/env/member.env.example`

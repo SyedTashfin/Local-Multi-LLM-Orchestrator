@@ -242,6 +242,6 @@ app.use((err: unknown, _req: Request, res: Response, _next: NextFunction) => {
   return res.status(500).json({ error: 'Internal server error' });
 });
 
-app.listen(port, () => {
+app.listen(port, process.env.HOST || '127.0.0.1', () => {
   console.log(`Chairman service listening on port ${port}`);
 });

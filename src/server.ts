@@ -36,7 +36,7 @@ const client = new OllamaClient({
 
 const ReviewModelOutputSchema = z.object({
   rankings: z.array(z.string()),
-  critiques: z.record(z.string()),
+  critiques: z.record(z.string(), z.string()),
   confidence: z.number().min(0).max(1)
 });
 
@@ -297,6 +297,6 @@ app.use((err: unknown, _req: Request, res: Response, _next: NextFunction) => {
   return res.status(500).json({ error: 'Internal server error' });
 });
 
-app.listen(port, () => {
+app.listen(port, process.env.HOST || '127.0.0.1', () => {
   console.log(`Council member service listening on port ${port}`);
 });

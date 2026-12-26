@@ -28,7 +28,7 @@ export const SynthesizeRequestSchema = z.object({
       z.object({
         reviewer_anon: z.string().optional(),
         rankings: z.array(z.string()).optional(),
-        critiques: z.record(z.string()).optional(),
+        critiques: z.record(z.string(), z.string()).optional(),
         confidence: z.number().min(0).max(1).optional()
       })
     )
