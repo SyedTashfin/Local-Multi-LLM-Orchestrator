@@ -1,6 +1,6 @@
 # Security
 
-LLM Council is a local research prototype, not a hosted service. APIs have no
+CouncilRun is a local research prototype, not a hosted service. APIs have no
 authentication or rate limiting. Services bind to loopback by default; only
 configure a LAN bind address on an isolated network you control. The repository
 does not include model API credentials. Prompts and outputs may be retained in
