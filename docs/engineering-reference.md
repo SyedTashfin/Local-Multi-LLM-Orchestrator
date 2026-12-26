@@ -406,7 +406,7 @@ Optional: systemd unit templates in `deploy/systemd`.
 - Model output quality depends on locally installed models and hardware.
 
 ## Generative AI usage statement
-- Purpose: This project demonstrates a local-first, multi-agent LLM Council pipeline for research and demos.
+- Purpose: This project demonstrates a local-first, multi-agent CouncilRun pipeline for research and demos.
 - Models: Local Ollama models (default: `qwen2.5:3b-instruct`; the recorded demonstration uses three distinct models).
 - Data handling: Prompts and outputs are stored locally in SQLite for run history; no cloud storage is used.
 - Limitations: Model outputs can be incomplete or inaccurate and should be validated.
