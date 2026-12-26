@@ -42,7 +42,7 @@ export const ReviewRequestSchema = z.object({
 export const ReviewResponseSchema = z.object({
   member_id: z.string().min(1),
   rankings: z.array(z.string()),
-  critiques: z.record(z.string()),
+  critiques: z.record(z.string(), z.string()),
   confidence: z.number().min(0).max(1),
   latency_ms: z.number().int().nonnegative(),
   token_usage: TokenUsageSchema.optional()

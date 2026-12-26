@@ -33,7 +33,7 @@ const port = Number.isNaN(portValue) ? 9000 : portValue;
 const membersEnv = process.env.COUNCIL_MEMBERS ?? '';
 const timeoutValue = Number.parseInt(process.env.ORCH_TIMEOUT_MS ?? '', 10);
 const timeoutMs = Number.isNaN(timeoutValue) ? 60000 : timeoutValue;
-const chairmanUrl = process.env.CHAIRMAN_URL || 'http://localhost:9100';
+const chairmanUrl = process.env.CHAIRMAN_URL || 'http://127.0.0.1:9100';
 const heartbeatIntervalValue = Number.parseInt(
   process.env.HEARTBEAT_INTERVAL_MS ?? '',
   10
@@ -678,6 +678,6 @@ app.use((err: unknown, _req: Request, res: Response, _next: NextFunction) => {
   return res.status(500).json({ error: 'Internal server error' });
 });
 
-app.listen(port, () => {
+app.listen(port, process.env.HOST || '127.0.0.1', () => {
   console.log(`Orchestrator listening on port ${port}`);
 });

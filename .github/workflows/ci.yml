@@ -1,0 +1,42 @@
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  build-test-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [., orchestrator, chairman, ui]
+    defaults:
+      run:
+        working-directory: ${{ matrix.project }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '22.24.0'
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - if: matrix.project == 'orchestrator'
+        run: |
+          npm rebuild better-sqlite3
+          node -e "const DB = require('better-sqlite3'); const db = new DB(':memory:'); if (db.prepare('select 1 as ok').get().ok !== 1) process.exit(1); db.close()"
+      - run: npm run build
+      - if: matrix.project != 'ui'
+        run: npm test
+      - run: npm audit --audit-level=high
+  shell-syntax:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - run: git ls-files '*.sh' -z | xargs -0 -r -n1 bash -n
